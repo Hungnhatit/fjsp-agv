@@ -1,0 +1,7 @@
+# Runtime dependencies for simulation, figures and multi-sheet Excel export
+networkx>=3.2,<4
+matplotlib>=3.8,<4
+openpyxl>=3.1,<4
+
+# Optional CP-SAT static-solver demo: install separately if needed:
+# python -m pip install 'ortools>=9.10'

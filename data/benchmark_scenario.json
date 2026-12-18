@@ -1,0 +1,125 @@
+{
+  "dataset": "Brandimarte Mk08",
+  "production_origin": "Brandimarte (1993), Routing and Scheduling in a Flexible Job Shop by Tabu Search, Annals of Operations Research 41, 157\u2013183",
+  "production_source": "https://raw.githubusercontent.com/SchedulingLab/fjsp-instances/main/brandimarte/mk08.txt",
+  "source_repository": "https://github.com/SchedulingLab/fjsp-instances",
+  "source_sha256_for_bundled_txt": "8672e4efda1195ae6aafd265e767d0561e5ea7a6c9dd04093d697dff07a54e0b",
+  "production_jobs": 20,
+  "machines": 10,
+  "production_operations": 225,
+  "transport_origin": "Synthetic experiment layout defined here; NOT included in original Brandimarte benchmark.",
+  "layout": "synthetic_star_ring",
+  "edges": [
+    [
+      "LU",
+      "M0",
+      10.0
+    ],
+    [
+      "LU",
+      "M1",
+      12.0
+    ],
+    [
+      "LU",
+      "M2",
+      14.0
+    ],
+    [
+      "LU",
+      "M3",
+      16.0
+    ],
+    [
+      "LU",
+      "M4",
+      18.0
+    ],
+    [
+      "LU",
+      "M5",
+      20.0
+    ],
+    [
+      "LU",
+      "M6",
+      22.0
+    ],
+    [
+      "LU",
+      "M7",
+      10.0
+    ],
+    [
+      "LU",
+      "M8",
+      12.0
+    ],
+    [
+      "LU",
+      "M9",
+      14.0
+    ],
+    [
+      "M0",
+      "M1",
+      5.0
+    ],
+    [
+      "M1",
+      "M2",
+      5.0
+    ],
+    [
+      "M2",
+      "M3",
+      5.0
+    ],
+    [
+      "M3",
+      "M4",
+      5.0
+    ],
+    [
+      "M4",
+      "M5",
+      5.0
+    ],
+    [
+      "M5",
+      "M6",
+      5.0
+    ],
+    [
+      "M6",
+      "M7",
+      5.0
+    ],
+    [
+      "M7",
+      "M8",
+      5.0
+    ],
+    [
+      "M8",
+      "M9",
+      5.0
+    ],
+    [
+      "M9",
+      "M0",
+      5.0
+    ]
+  ],
+  "distance_scale": 0.3333333333333333,
+  "agv_speed": 1.0,
+  "agv_fleet_sizes": [
+    2,
+    4
+  ],
+  "due_factor": 3.0,
+  "event_type": "One new job at time 50; identical production operations to Mk08 J1 (copy used solely for a dynamic scenario).",
+  "arrival_time": 50,
+  "routing_capacity": "one AGV per physical undirected edge; no modeled node capacity",
+  "claim_limit": "Published reference bounds apply only to STATIC production FJSP, not to this AGV/dynamic extension."
+}

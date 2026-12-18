@@ -1,0 +1,24 @@
+# Virtual environments and Python caches
+.venv/
+venv/
+__pycache__/
+.__init__.py
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+__MACOSX/
+._*
+
+# Generated results (rebuild via README commands)
+results/*
+!results/.gitkeep
+
+# Editor / local secrets
+.vscode/
+.idea/
+.env
+.env.*
+

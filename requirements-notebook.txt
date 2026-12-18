@@ -1,0 +1,5 @@
+# Optional: Jupyter notebooks in VS Code; core project remains unchanged.
+-r requirements.txt
+pandas>=2.1,<3
+ipykernel>=6.29,<8
+nbformat>=5.9,<6

@@ -1,0 +1,28 @@
+{
+  "id": "ejor_2024_figure6",
+  "source": {
+    "authors": "L. Berterottiere, S. Dauzere-Peres, C. Yugma",
+    "year": 2024,
+    "journal": "European Journal of Operational Research",
+    "volume": 312,
+    "pages": "890-909",
+    "title": "Flexible job-shop scheduling with transportation resources",
+    "reference": "Tables 2-3 and Figures 3-6, pp. 893-895"
+  },
+  "note": "Table 3 specifies J1 operation 1 time 1 on M2, but the selected directed graph and Gantt (Figures 5 and 6) show processing time 2. Both representations are retained as separate replay modes.",
+  "machines": ["M1", "M2", "M3"],
+  "vehicles": ["V1", "V2"],
+  "jobs": [
+    {"id": 1, "release": 0, "operations": [{"id": 1, "global_id": 1, "eligible_machines": {"M1": 2, "M2": 1}}, {"id": 2, "global_id": 2, "eligible_machines": {"M3": 3}}]},
+    {"id": 2, "release": 0, "operations": [{"id": 1, "global_id": 3, "eligible_machines": {"M1": 4, "M2": 5}}, {"id": 2, "global_id": 4, "eligible_machines": {"M1": 6, "M3": 3}}]}
+  ],
+  "directed_roads_figure4": [["LU", "M1", 2], ["M1", "M2", 2], ["M2", "M3", 2], ["M3", "LU", 2], ["M1", "M3", 1], ["M3", "M1", 1]],
+  "travel_time_matrix_table3": {
+    "LU": {"LU": 0, "M1": 2, "M2": 4, "M3": 3},
+    "M1": {"LU": 3, "M1": 0, "M2": 2, "M3": 1},
+    "M2": {"LU": 4, "M1": 3, "M2": 0, "M3": 2},
+    "M3": {"LU": 2, "M1": 1, "M2": 3, "M3": 0}
+  },
+  "published_figures": {"machine_assignment": {"J1-O1": "M2", "J1-O2": "M3", "J2-O1": "M1", "J2-O2": "M3"}, "vehicle_task_sequences": {"V1": ["t1", "t4"], "V2": ["t3", "t2"]}, "figure6_makespan": 14, "figure6_uses_j1_o1_processing_time_on_m2": 2, "table3_processing_time_on_m2": 1},
+  "traffic_constraints_in_reference_example": "Not modeled: the paper's example contains simultaneous travel on LU->M1 and M1->M2, allowed by FJSPT graph but incompatible with capacity-one shared physical road edges."
+}

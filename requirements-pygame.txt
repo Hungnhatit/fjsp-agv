@@ -1,0 +1,3 @@
+# Interactive replay frontend; has macOS universal2 wheels for Python 3.14.
+# 'pygame-ce' installs the 'pygame' import. Do NOT install both pygame and pygame-ce.
+pygame-ce>=2.5.8,<3

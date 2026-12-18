@@ -1,0 +1,16 @@
+
+{
+  "name": "small_hand_checkable",
+  "purpose": "Validate FJSP, AGV edge reservations, new arrival, and manual metric calculations",
+  "machines": 3,
+  "agvs": 2,
+  "distance_scale": 1.0,
+  "edges": [["LU", "M0", 2], ["M0", "M1", 2], ["M1", "M2", 2], ["LU", "M1", 3]],
+  "jobs": [
+    {"id": 1, "release": 0, "due": 15, "operations": [[{"machine": 0, "processing": 5}, {"machine": 1, "processing": 5}], [{"machine": 1, "processing": 3}]]},
+    {"id": 2, "release": 0, "due": 8, "operations": [[{"machine": 0, "processing": 4}]]},
+    {"id": 3, "release": 0, "due": 14, "operations": [[{"machine": 2, "processing": 2}, {"machine": 0, "processing": 3}], [{"machine": 1, "processing": 4}]]}
+  ],
+  "dynamic_job": {"id": 4, "release": 4, "due": 12, "operations": [[{"machine": 2, "processing": 3}, {"machine": 0, "processing": 5}]]},
+  "expected_reactive": {"makespan": 19, "total_tardiness": 12, "transport_queue_wait": 5, "edge_wait": 6, "conflicts": 3}
+}

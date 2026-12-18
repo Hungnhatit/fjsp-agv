@@ -1,0 +1,94 @@
+{
+  "name": "custom_demo",
+  "machines": 3,
+  "agvs": 2,
+  "distance_scale": 1.0,
+  "speed": 1.0,
+  "edges": [
+    [
+      "LU",
+      "M0",
+      2
+    ],
+    [
+      "LU",
+      "M1",
+      3
+    ],
+    [
+      "M0",
+      "M1",
+      2
+    ],
+    [
+      "M1",
+      "M2",
+      2
+    ]
+  ],
+  "jobs": [
+    {
+      "id": 1,
+      "release": 0,
+      "due": 18,
+      "operations": [
+        [
+          {
+            "machine": 0,
+            "processing": 5
+          },
+          {
+            "machine": 1,
+            "processing": 7
+          }
+        ],
+        [
+          {
+            "machine": 2,
+            "processing": 4
+          }
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "release": 0,
+      "due": 17,
+      "operations": [
+        [
+          {
+            "machine": 1,
+            "processing": 4
+          }
+        ],
+        [
+          {
+            "machine": 0,
+            "processing": 3
+          },
+          {
+            "machine": 2,
+            "processing": 4
+          }
+        ]
+      ]
+    }
+  ],
+  "dynamic_job": {
+    "id": 3,
+    "release": 4,
+    "due": 20,
+    "operations": [
+      [
+        {
+          "machine": 0,
+          "processing": 3
+        },
+        {
+          "machine": 2,
+          "processing": 4
+        }
+      ]
+    ]
+  }
+}
