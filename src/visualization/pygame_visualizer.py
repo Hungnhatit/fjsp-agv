@@ -518,6 +518,12 @@ class Viewer:
                 )
 
         processing = {op.machine: op for op in self.scenario.running(self.t)}
+
+        buffer_waiting = defaultdict(list)
+
+        for waiting_op in self.scenario.waiting_at_machine(self.t):
+            buffer_waiting[waiting_op.machine].append(waiting_op)
+
         for name, port in layout["nodes"].items():
             pos = layout["stations"][name]
             is_lu = name == "LU"
@@ -574,6 +580,27 @@ class Viewer:
                 # NEW: animated processing operation
                 self._draw_processing_effect(surface, box, processing[name], dense)
 
+                current_op = processing[name]
+
+                fraction = min(
+                    1.0,
+                    max(
+                        0.0,
+                        (self.t - current_op.start)
+                        / max(1e-6, current_op.end - current_op.start),
+                    ),
+                )
+
+                track = pygame.Rect(box.left + 6, box.bottom - 5, box.width - 12, 3)
+
+                pygame.draw.rect(surface, (172, 203, 193), track, border_radius=2)
+
+                if fraction > 0:
+                    fill = track.copy()
+                    fill.width = max(1, round(track.width * fraction))
+
+                    pygame.draw.rect(surface, (38, 165, 120), fill, border_radius=2)
+
             elif is_lu:
                 self.text(
                     surface,
@@ -587,6 +614,43 @@ class Viewer:
             elif not dense:
                 self.text(
                     surface, "IDLE", pos[0], box.y + 26, (88, 118, 135), 14, "center"
+                )
+
+            # Machine input buffer:
+            # Job delivered but waiting for processing.
+            waiting = buffer_waiting.get(name, [])
+
+            if not is_lu and waiting:
+                if dense:
+                    # Compact badge for Benchmark.
+                    badge = pygame.Rect(box.right - 7, box.top - 13, 31, 19)
+                    label = f"Q{len(waiting)}"
+
+                else:
+                    # Show queue next to the machine.
+                    badge = pygame.Rect(box.right + 7, box.top + 12, 111, 23)
+
+                    if badge.right > inner.right - 7:
+                        badge.x = box.left - badge.width - 7
+
+                    label = (
+                        f"WAIT {waiting[0].name}"
+                        if len(waiting) == 1
+                        else f"Q{len(waiting)} {waiting[0].name}"
+                    )
+
+                pygame.draw.rect(surface, (255, 231, 186), badge, border_radius=7)
+
+                pygame.draw.rect(surface, (185, 117, 38), badge, 1, border_radius=7)
+
+                self.text(
+                    surface,
+                    cap(label, 4 if dense else 14),
+                    badge.centerx,
+                    badge.y + 3,
+                    (104, 61, 21),
+                    14,
+                    "center",
                 )
 
         # All recorded pickup and drop-off events are derived from the first
@@ -1170,7 +1234,11 @@ class Viewer:
                 "OPERATIONS DONE",
                 f"{self.scenario.done_operations(self.t)}/{len(self.scenario.operations)}",
             ),
-            ("CURRENTLY PROCESSING", str(len(self.scenario.running(self.t)))),
+            (
+                "PROCESSING / BUFFER Q",
+                f"{len(self.scenario.running(self.t))} / "
+                f"{len(self.scenario.waiting_at_machine(self.t))}",
+            ),
         ]
         for i, (label, value) in enumerate(metrics):
             x = 997 + (i % 2) * 204

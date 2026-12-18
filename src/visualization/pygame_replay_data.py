@@ -162,6 +162,35 @@ class Scenario:
 
     def running(self, t: float) -> list[Operation]:
         return [o for o in self.operations if o.start <= t + EPS < o.end - EPS]
+      
+    
+    def waiting_at_machine(self, t, machine=None):
+        """Operations delivered but not yet processing."""
+
+        return sorted(
+            (
+                op for op in self.operations
+                if (machine is None or op.machine == machine)
+                and self.releases.get(op.job, 0.0) <= t + EPS
+                and op.delivered <= t + EPS < op.start - EPS
+            ),
+            key=lambda op: (
+                op.start, op.delivered, op.job, op.index
+            )
+        )
+
+    @property
+    def machine_wait_total(self):
+        return sum(
+            max(0.0, op.start - op.delivered)
+            for op in self.operations
+        )
+
+    def machine_wait_elapsed(self, t):
+        return sum(
+            max(0.0, min(t, op.start) - op.delivered)
+            for op in self.operations
+        )
 
     def done_operations(self, t: float) -> int:
         return sum(o.end <= t + EPS for o in self.operations)
